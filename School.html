@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noordwyk International School | Excellence in Education</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --secondary: #2563eb;
+            --accent: #3b82f6;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --text-main: #334155;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navigation --- */
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            height: 90vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.6)), 
+                        url('image_4515e1.png') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        #home h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        #home p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .btn {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        /* --- Stats Section (NEW) --- */
+        .stats-bar {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* --- About Section --- */
+        section {
+            padding: 8rem 10%;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.15);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        /* --- Courses --- */
+        #courses { background: var(--bg-light); }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border-color: var(--secondary);
+        }
+
+        /* --- Testimonials (NEW) --- */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--secondary);
+            font-style: italic;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .testimonial-card p { margin-bottom: 1.5rem; }
+
+        .author {
+            font-style: normal;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        /* --- Contact --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            background: var(--white);
+        }
+
+        .contact-info h3 { margin-bottom: 1rem; }
+        
+        .contact-container {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 10px; font-family: inherit;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 5rem 10% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 { margin-bottom: 1.5rem; color: var(--accent); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.8rem; opacity: 0.7; font-size: 0.9rem; cursor: pointer; }
+        .footer-col ul li:hover { opacity: 1; color: var(--accent); }
+
+        /* --- Back to Top --- */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--secondary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        #backToTop:hover { transform: scale(1.1); }
+
+        /* Notification Box */
+        #messageBox {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            padding: 1rem 2rem;
+            background: #10b981;
+            color: white;
+            border-radius: 10px;
+            z-index: 2000;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 900px) {
+            .about-content, .contact-wrapper, .footer-grid { grid-template-columns: 1fr; gap: 3rem; }
+            header { padding: 1rem 5%; }
+            nav ul { display: none; } /* Hide menu on mobile for simplicity in this version */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="messageBox">Success!</div>
+    <div id="backToTop" onclick="scrollToTop()">↑</div>
+
+    <header>
+        <a href="#" class="logo">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            NOORDWYK
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h1 class="reveal">Where World Leaders Begin.</h1>
+        <p class="reveal">A prestigious international community dedicated to academic rigor, creative innovation, and global citizenship since 1949.</p>
+        <div class="reveal">
+            <a href="#about" class="btn">Explore Our Campus</a>
+        </div>
+    </section>
+
+    <!-- Stats Bar (NEW) -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h3>75+</h3>
+            <p>Years of Excellence</p>
+        </div>
+        <div class="stat-item">
+            <h3>40+</h3>
+            <p>Nationalities</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>University Placement</p>
+        </div>
+        <div class="stat-item">
+            <h3>8:1</h3>
+            <p>Student-Teacher Ratio</p>
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="about-content">
+            <div class="about-image reveal">
+                <img src="/self learning/School.png" alt="Learning Environment">
+            </div>
+            <div class="about-text reveal">
+                <h2>Our Visionary Campus</h2>
+                <h3>Inspiring Excellence</h3>
+                <p>Noordwyk International School represents the pinnacle of modern educational architecture and pedagogical design. Our facility is more than just a building; it's a dynamic ecosystem where technology meets tradition.</p>
+                <br>
+                <p>We pride ourselves on our inclusive environment that celebrates diversity and encourages every student to find their unique voice in a complex world.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses">
+        <div class="reveal">
+            <h2>Academic Pathways</h2>
+            <div class="course-grid">
+                <div class="course-card">
+                    <h3>STEM Research</h3>
+                    <p>Hands-on laboratories focusing on advanced physics, biological sciences, and computing foundations.</p>
+                </div>
+                <div class="course-card">
+                    <h3>Liberal Arts</h3>
+                    <p>Deep dives into literature, philosophy, and history to develop nuanced global thinkers.</p>
+                </div>
+                <div class="course-card">
+                    <h3>Visual Media</h3>
+                    <p>Creative studio spaces for digital arts, filmmaking, and contemporary architectural design.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (NEW) -->
+    <section id="testimonials">
+        <div class="reveal">
+            <h2>Voices of Noordwyk</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"The teachers at Noordwyk don't just teach subjects; they teach us how to think for ourselves."</p>
+                    <div class="author">— Sarah J., Grade 11 Student</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Choosing Noordwyk was the best decision for our children's future. The global network is incredible."</p>
+                    <div class="author">— The Miller Family</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-wrapper">
+            <div class="contact-info reveal">
+                <h2>Get in Touch</h2>
+                <h3>Admissions Office</h3>
+                <p>We welcome visits from prospective families. Schedule a private tour today to experience our campus firsthand.</p>
+                <br>
+                <p><strong>Address:</strong> 123 Education Way, Noordwyk</p>
+                <p><strong>Email:</strong> admissions@noordwyk.edu</p>
+                <p><strong>Phone:</strong> +1 (555) 012-3456</p>
+            </div>
+            <div class="contact-container reveal">
+                <form id="schoolContactForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" placeholder="Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="message" placeholder="Your inquiry..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Noordwyk International</h4>
+                <p style="opacity: 0.6; font-size: 0.9rem;">Empowering global citizens through excellence in education, innovation, and integrity since 1949.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li>Academic Calendar</li>
+                    <li>Student Portal</li>
+                    <li>Alumni Network</li>
+                    <li>Careers</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li>LinkedIn</li>
+                    <li>Instagram</li>
+                    <li>YouTube</li>
+                </ul>
+            </div>
+        </div>
+        <p style="text-align: center; font-size: 0.8rem; opacity: 0.4; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+            &copy; 2024 Noordwyk International School. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        // 1. Scroll Reveal Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Initial check
+        reveal();
+
+        // 2. Back to Top Logic
+        const btt = document.getElementById('backToTop');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+                btt.style.display = "flex";
+            } else {
+                btt.style.display = "none";
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // 3. Form Validation
+        const contactForm = document.getElementById('schoolContactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const msg = document.getElementById('message').value;
+
+            if(!name || !email || !msg) {
+                showToast("Please fill all fields.", "#ef4444");
+                return;
+            }
+
+            showToast("Thank you, " + name + ". We will contact you shortly.", "#10b981");
+            contactForm.reset();
+        });
+
+        function showToast(text, color) {
+            const msgBox = document.getElementById('messageBox');
+            msgBox.innerText = text;
+            msgBox.style.backgroundColor = color;
+            msgBox.style.display = 'block';
+            setTimeout(() => { msgBox.style.display = 'none'; }, 4000);
+        }
+    </script>
+</body>
+</html>
